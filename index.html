@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Li Yiran · Design Portfolio</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; background:#ebeae7; color:#252525; font:15px system-ui,sans-serif }
+header { position:sticky; top:0; z-index:2; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.5rem 1rem; padding:.65rem clamp(.8rem,3vw,2rem); background:#f9f8f6; border-bottom:1px solid #d5d4d0 }
+h1 { font-size:1rem; margin:0 }
+nav { display:flex; gap:.5rem; align-items:center }
+button, select { min-height:2.35rem; border:1px solid #aaa8a3; border-radius:.3rem; background:white; color:inherit; font:inherit; padding:.2rem .55rem }
+button { cursor:pointer }
+main { padding:1rem; overflow:auto }
+.sheet { position:relative; width:min(100%,1600px); margin:0 auto 1rem; scroll-margin-top:6rem }
+main.actual .sheet { width:4581px }
+img { display:block; width:100%; height:auto; background:#fff }
+.video { position:absolute; display:block }
+.video:hover, .video:focus-visible { outline:2px solid #2662d8 }
+</style>
+<header><h1>Li Yiran · Design Portfolio</h1><nav aria-label="Portfolio controls"><select aria-label="Go to page"><option value="page-1">1 / 14</option><option value="page-2">2 / 14</option><option value="page-3">3 / 14</option><option value="page-4">4 / 14</option><option value="page-5">5 / 14</option><option value="page-6">6 / 14</option><option value="page-7">7 / 14</option><option value="page-8">8 / 14</option><option value="page-9">9 / 14</option><option value="page-10">10 / 14</option><option value="page-11">11 / 14</option><option value="page-12">12 / 14</option><option value="page-13">13 / 14</option><option value="page-14">14 / 14</option></select><button type="button" aria-pressed="false">100% pixels</button></nav></header>
+<main><section id="page-1" class="sheet"><img src="pages/page-01.jpg" width="4581" height="3240" loading="eager" decoding="async" alt="Portfolio page 1"><a class="video" href="https://youtube.com/playlist?list=PLLHwxWIbo8Z4&amp;si=b6nTZT5Ce7ObIaSc" target="_blank" rel="noopener noreferrer" style="left:9.921415%;top:42.824075%;width:37.459071%;height:1.759258%" aria-label="Open project video from page 1 in a new tab"></a></section>
+<section id="page-2" class="sheet"><img src="pages/page-02.jpg" width="4581" height="3240" loading="lazy" decoding="async" alt="Portfolio page 2"></section>
+<section id="page-3" class="sheet"><img src="pages/page-03.jpg" width="4581" height="3240" loading="lazy" decoding="async" alt="Portfolio page 3"></section>
+<section id="page-4" class="sheet"><img src="pages/page-04.jpg" width="4581" height="3240" loading="lazy" decoding="async" alt="Portfolio page 4"><a class="video" href="https://youtube.com/playlist?list=PLLHwxWIbo8Z4&amp;si=b6nTZT5Ce7ObIaSc" target="_blank" rel="noopener noreferrer" style="left:9.364767%;top:38.148147%;width:37.524557%;height:1.805557%" aria-label="Open project video from page 4 in a new tab"></a></section>
+<section id="page-5" class="sheet"><img src="pages/page-05.jpg" width="4581" height="3240" loading="lazy" decoding="async" alt="Portfolio page 5"></section>
+<section id="page-6" class="sheet"><img src="pages/page-06.jpg" width="4581" height="3240" loading="lazy" decoding="async" alt="Portfolio page 6"></section>
+<section id="page-7" class="sheet"><img src="pages/page-07.jpg" width="4581" height="3240" loading="lazy" decoding="async" alt="Portfolio page 7"></section>
+<section id="page-8" class="sheet"><img src="pages/page-08.jpg" width="4581" height="3240" loading="lazy" decoding="async" alt="Portfolio page 8"></section>
+<section id="page-9" class="sheet"><img src="pages/page-09.jpg" width="4581" height="3240" loading="lazy" decoding="async" alt="Portfolio page 9"></section>
+<section id="page-10" class="sheet"><img src="pages/page-10.jpg" width="4581" height="3240" loading="lazy" decoding="async" alt="Portfolio page 10"></section>
+<section id="page-11" class="sheet"><img src="pages/page-11.jpg" width="4581" height="3240" loading="lazy" decoding="async" alt="Portfolio page 11"><a class="video" href="https://youtube.com/playlist?list=PLLHwxWIbo8Z4&amp;si=b6nTZT5Ce7ObIaSc" target="_blank" rel="noopener noreferrer" style="left:9.364767%;top:37.083333%;width:37.524557%;height:1.759258%" aria-label="Open project video from page 11 in a new tab"></a></section>
+<section id="page-12" class="sheet"><img src="pages/page-12.jpg" width="4581" height="3240" loading="lazy" decoding="async" alt="Portfolio page 12"></section>
+<section id="page-13" class="sheet"><img src="pages/page-13.jpg" width="4581" height="3240" loading="lazy" decoding="async" alt="Portfolio page 13"><a class="video" href="https://youtube.com/playlist?list=PLLHwxWIbo8Z4&amp;si=b6nTZT5Ce7ObIaSc" target="_blank" rel="noopener noreferrer" style="left:9.364767%;top:38.194446%;width:37.524557%;height:1.759258%" aria-label="Open project video from page 13 in a new tab"></a></section>
+<section id="page-14" class="sheet"><img src="pages/page-14.jpg" width="4581" height="3240" loading="lazy" decoding="async" alt="Portfolio page 14"></section></main>
+<script>
+const main = document.querySelector("main");
+const select = document.querySelector("select");
+const zoom = document.querySelector("button");
+const pages = [...main.querySelectorAll(".sheet")];
+select.addEventListener("change", () => document.getElementById(select.value).scrollIntoView());
+let frame = 0;
+function syncPage() {
+  cancelAnimationFrame(frame);
+  frame = requestAnimationFrame(() => {
+    const threshold = document.querySelector("header").getBoundingClientRect().bottom + 20;
+    const page = pages.find(sheet => sheet.getBoundingClientRect().bottom > threshold);
+    if (page) select.value = page.id;
+  });
+}
+window.addEventListener("scroll", syncPage, { passive: true });
+zoom.addEventListener("click", () => {
+  const currentPage = document.getElementById(select.value);
+  const actual = main.classList.toggle("actual");
+  zoom.setAttribute("aria-pressed", actual);
+  zoom.textContent = actual ? "Fit width" : "100% pixels";
+  currentPage.scrollIntoView({ inline: "start" });
+});
+syncPage();
+</script>
+</html>
